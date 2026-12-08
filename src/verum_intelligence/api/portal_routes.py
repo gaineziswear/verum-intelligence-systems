@@ -96,3 +96,28 @@ def deliver_telegram(publication_id:str,payload:DeliveryInput,request:Request,au
         except Exception as exc:
             results.append(portal(request).log_delivery(publication_id,destination,"failed",error=str(exc)))
     return {"publication_id":publication_id,"deliveries":results}
+
+@router.get("/admin/telegram-status")
+def telegram_status(authorization:str|None=Header(default=None)):
+    admin(authorization)
+    publisher=TelegramPublisher()
+    configured=publisher.configured_destinations()
+    return {
+      "publisher":"@VERUM_AXSbot",
+      "bot_token_present":bool(publisher.token),
+      "destinations":configured,
+      "all_destinations_configured":all(configured.values())
+    }
+
+@router.post("/admin/telegram-test")
+def telegram_test(payload:DeliveryInput,authorization:str|None=Header(default=None)):
+    admin(authorization)
+    if len(payload.destinations)!=1 or payload.destinations[0] not in DESTINATIONS:
+        raise HTTPException(422,"Select exactly one destination for each controlled test.")
+    destination=payload.destinations[0]
+    publisher=TelegramPublisher()
+    try:
+        message_id=publisher.publish(destination,"VERUM Intelligence Systems — Telegram connectivity test. Official publisher: @VERUM_AXSbot. No forecast or betting recommendation.")
+    except Exception as exc:
+        raise HTTPException(502,f"Telegram test delivery failed for {destination}: {exc}") from exc
+    return {"status":"sent","destination":destination,"telegram_message_id":message_id}
