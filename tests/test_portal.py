@@ -37,3 +37,23 @@ def test_publication_requires_approval_before_telegram():
     result=client.post(f"/api/v1/portal/publications/{pid}/telegram",json={"destinations":["signals"]},headers=headers())
     assert result.status_code==200
     assert result.json()["deliveries"][0]["status"]=="failed"
+
+def test_telegram_status_and_test_are_admin_protected(monkeypatch):
+    os.environ["VERUM_ADMIN_TOKEN"]="test-secret"
+    os.environ["VERUM_TELEGRAM_BOT_TOKEN"]="dummy-token"
+    os.environ["VERUM_TELEGRAM_SIGNALS_CHAT_ID"]="-1004334052427"
+    status=client.get("/api/v1/portal/admin/telegram-status")
+    assert status.status_code==401
+    status=client.get("/api/v1/portal/admin/telegram-status",headers=headers())
+    assert status.status_code==200
+    assert status.json()["publisher"]=="@VERUM_AXSbot"
+    assert status.json()["destinations"]["signals"] is True
+    assert status.json()["destinations"]["community"] is False
+    def fake_publish(self,destination,text):
+        assert destination=="signals"
+        assert "connectivity test" in text
+        return "test-message-123"
+    monkeypatch.setattr("verum_intelligence.api.portal_routes.TelegramPublisher.publish",fake_publish)
+    sent=client.post("/api/v1/portal/admin/telegram-test",json={"destinations":["signals"]},headers=headers())
+    assert sent.status_code==200
+    assert sent.json()["telegram_message_id"]=="test-message-123"
