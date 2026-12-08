@@ -55,7 +55,7 @@ def import_openfootball_json(
             if not home or not away or home.casefold() == away.casefold():
                 raise ValueError("team1 and team2 must be present and different")
             score = match.get("score") or {}
-            full_time = score.get("ft") if isinstance(score, dict) else None
+            full_time = score if isinstance(score, list) else score.get("ft") if isinstance(score, dict) else None
             if full_time is None:
                 skipped += 1
                 continue
@@ -95,7 +95,8 @@ def import_openfootball_json(
                 retrieved_at=retrieved,
                 published_at=datetime.combine(match_date, datetime.min.time(), tzinfo=timezone.utc),
             )
-            envelope = DataEnvelope(provenance=provenance, payload=payload)\n            records.append(envelope.model_copy(update={"provenance": envelope.verified_provenance()}))
+            envelope = DataEnvelope(provenance=provenance, payload=payload)
+            records.append(envelope.model_copy(update={"provenance": envelope.verified_provenance()}))
         except (ValueError, TypeError, AttributeError) as exc:
             rejected.append({"match_index": index, "reason": str(exc)})
 
