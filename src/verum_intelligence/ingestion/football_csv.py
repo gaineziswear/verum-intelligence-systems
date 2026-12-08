@@ -105,7 +105,7 @@ def import_football_results_csv(csv_text: str, declaration: DatasetDeclaration, 
                 continue
             seen.add(record_id)
             payload = {"sport":"football","date":match_date.isoformat(),"home_team":home,"away_team":away,"home_goals":home_goals,"away_goals":away_goals,"result":result}
-            provenance = DataProvenance(source_id=declaration.source_id,dataset=declaration.dataset,record_id=record_id,source_url=str(declaration.source_url),rights_basis=declaration.rights_basis,retrieved_at=retrieved,published_at=datetime.combine(match_date,datetime.min.time(),tzinfo=timezone.utc))
+            provenance = DataProvenance(source_id=declaration.source_id,dataset=declaration.dataset,record_id=record_id,source_url=str(declaration.source_url),rights_basis=declaration.rights_basis,retrieved_at=retrieved,published_at=datetime.combine(match_date,datetime.min.time(),tzinfo=timezone.utc),terms_url=str(declaration.terms_url),usage_scope=declaration.usage_scope,rights_reviewed=declaration.rights_reviewed,attribution=declaration.attribution)
             records.append(DataEnvelope(provenance=provenance,payload=payload))
         except (ValueError, TypeError) as exc:
             rejected.append({"row":row_number,"reason":str(exc)})
