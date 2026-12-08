@@ -8,8 +8,8 @@ from verum_intelligence.ingestion.openfootball_json import import_openfootball_j
 def declaration():
     return DatasetDeclaration(
         source_id="openfootball-football-json",
-        dataset="2025-26/en.1.json",
-        source_url="https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json",
+        dataset="2025-26/en.1.json@e0819dc1af0f2e38c95e7c402529725d16316b71",
+        source_url="https://raw.githubusercontent.com/openfootball/football.json/e0819dc1af0f2e38c95e7c402529725d16316b71/2025-26/en.1.json",
         terms_url="https://github.com/openfootball/football.json/blob/master/LICENSE.md",
         rights_basis="public",
         usage_scope="commercial",
