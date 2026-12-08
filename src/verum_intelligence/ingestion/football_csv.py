@@ -99,7 +99,7 @@ def import_football_results_csv(csv_text: str, declaration: DatasetDeclaration, 
             if supplied and supplied not in accepted[result]:
                 raise ValueError("supplied full-time result conflicts with the recorded score")
             identity = "|".join((match_date.isoformat(), home.casefold(), away.casefold()))
-            record_id = sha256(f"{declaration.source_id}|{identity}".encode()).hexdigest()
+            record_id = sha256(f"{declaration.source_id}|{declaration.dataset}|{identity}".encode()).hexdigest()
             if record_id in seen:
                 duplicates += 1
                 continue
