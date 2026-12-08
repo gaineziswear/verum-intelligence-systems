@@ -31,7 +31,7 @@ Public destinations currently confirmed by the operator (all three are public du
 - VERUM Community — chat ID `-1003719206158`, URL `https://t.me/VERUMCommunity`
 - VERUM Operations — chat ID `-1004394825881`, URL `https://t.me/VERUM_OPERATIONS`
 
-Set these values in the deployment environment using the matching `VERUM_TELEGRAM_*_CHAT_ID` and `VERUM_TELEGRAM_*_URL` variables. The operator confirms that both `@VERUM_AXSbot` and `@Go_agentbot` are administrators in all three destinations. The current publisher adapter accepts one bot token; choose the intended publishing identity and store only that bot's token in `VERUM_TELEGRAM_BOT_TOKEN`. The other bot can remain an administrator without being the publisher.
+Set these values in the deployment environment using the matching `VERUM_TELEGRAM_*_CHAT_ID` and `VERUM_TELEGRAM_*_URL` variables. The operator confirms that both `@VERUM_AXSbot` and `@Go_agentbot` are administrators in all three destinations. **Official publishing identity: `@VERUM_AXSbot`**, as explicitly confirmed by the operator. Store the token belonging to `@VERUM_AXSbot` in `VERUM_TELEGRAM_BOT_TOKEN`. `@Go_agentbot` remains a separate assistant bot and is not the official forecast publisher.
 
 The groups are public for the initial launch. A later move to private, premium-only access is a separate release gate: implement and test member authentication, payment/subscription state, entitlement checks, revocation, and Telegram membership enforcement before restricting access or selling premium membership. Changing a public group to private alone does not implement paid access.
 
