@@ -31,7 +31,7 @@ def test_imports_openfootball_scores_and_skips_unplayed_fixtures():
         retrieved_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
     )
     assert result.competition == "Premier League 2025/26"
-    assert len(result.records) == 1
+    assert len(result.records) == 2
     assert result.records[0].payload["result"] == "H"
     assert result.records[1].payload["result"] == "D"\n    assert result.skipped_unplayed == 1
     assert result.records[0].provenance.usage_scope == "commercial"
