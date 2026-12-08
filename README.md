@@ -16,7 +16,7 @@ cp .env.example .env
 uvicorn verum_intelligence.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000/docs`. See `docs/` for architecture, governance, roadmap, and Grok Bot setup.
+Open `http://127.0.0.1:8000` for the public portal and `/docs` for API documentation. See `docs/` for architecture, governance, roadmap, Grok Bot setup, and [portal/Telegram operations](docs/PORTAL_TELEGRAM_OPERATIONS.md).
 
 ## Historical data ingestion (v0.2 foundation)
 
@@ -35,7 +35,7 @@ python -m verum_intelligence.ingestion.openfootball_cli --input /path/to/en.1.js
 
 The importer writes normalized records to a local SQLite database at data/verum-historical.sqlite by default. Re-imports are idempotent; conflicting records are rejected. The raw source file and local database are not committed to this repository.
 
-## v0.1 capabilities
+## Public portal and Telegram distribution (foundation implemented)\n\n- Responsive public homepage for trending intelligence, approved forecasts, methodology and Telegram links.\n- Public trend and approved-forecast APIs, plus descriptive performance counts.\n- Admin-token-protected trend creation and forecast publication queue.\n- Explicit human approval before Telegram delivery to Signals, Community or Operations.\n- Per-destination delivery ledger; Telegram secrets and chat IDs are environment-only.\n- Membership entitlements and autonomous trend discovery are not yet enabled.\n\n## v0.1 capabilities
 
 - Football 1X2 forecasts using an independent Poisson-goals baseline.
 - Horse-racing win probabilities from supplied participant ratings.
