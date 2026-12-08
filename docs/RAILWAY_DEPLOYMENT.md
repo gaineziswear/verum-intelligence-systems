@@ -36,7 +36,8 @@ The current service uses SQLite and should run as a single application replica w
 - Confirm the token is stored in Railway Variables as a secret, not in GitHub source.
 - Confirm all three IDs are set in the Railway service environment.
 - Redeploy after setting variables.
-- Send one controlled, non-forecast test message to each destination; verify delivery and Telegram message IDs.
+- Use `GET /api/v1/portal/admin/telegram-status` with the admin bearer token to inspect token presence and per-destination configuration (the bot token itself is never returned).
+- Send one controlled, non-forecast test message at a time with `POST /api/v1/portal/admin/telegram-test` and JSON body `{"destinations":["signals"]}`; repeat with `community` and `operations`. Verify the returned Telegram message IDs and visible messages in each group.
 - Keep publication approval required for forecast content.
 
 ## Important
