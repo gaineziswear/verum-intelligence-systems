@@ -26,10 +26,14 @@ Telegram delivery is fail-closed. It requires VERUM_TELEGRAM_BOT_TOKEN and the r
 - VERUM_TELEGRAM_COMMUNITY_CHAT_ID
 - VERUM_TELEGRAM_OPERATIONS_CHAT_ID
 
-Set public invitation URLs separately:
-- VERUM_TELEGRAM_SIGNALS_URL
-- VERUM_TELEGRAM_COMMUNITY_URL
-- VERUM_TELEGRAM_OPERATIONS_URL
+Public destinations currently confirmed by the operator (all three are public during the initial launch phase):
+- VERUM SIGNALS — chat ID `-1004334052427`, URL `https://t.me/verumsignal`
+- VERUM Community — chat ID `-1003719206158`, URL `https://t.me/VERUMCommunity`
+- VERUM Operations — chat ID `-1004394825881`, URL `https://t.me/VERUM_OPERATIONS`
+
+Set these values in the deployment environment using the matching `VERUM_TELEGRAM_*_CHAT_ID` and `VERUM_TELEGRAM_*_URL` variables. The operator confirms that both `@VERUM_AXSbot` and `@Go_agentbot` are administrators in all three destinations. The current publisher adapter accepts one bot token; choose the intended publishing identity and store only that bot's token in `VERUM_TELEGRAM_BOT_TOKEN`. The other bot can remain an administrator without being the publisher.
+
+The groups are public for the initial launch. A later move to private, premium-only access is a separate release gate: implement and test member authentication, payment/subscription state, entitlement checks, revocation, and Telegram membership enforcement before restricting access or selling premium membership. Changing a public group to private alone does not implement paid access.
 
 Add the bot to each destination and grant only the permissions required to post. Confirm the chat IDs and URLs from the Telegram owner/admin; never guess them. Delivery results are logged per destination. The publisher does not automatically forward every forecast to every group.
 
