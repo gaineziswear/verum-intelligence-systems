@@ -32,7 +32,7 @@ Both importers retain source terms URL, intended usage scope, rights-review stat
 Horse-racing results remain on hold pending a source-by-source licence review. Aggregated public repositories may combine CC0, attribution, non-commercial, and unlicensed inputs. No raw or derived racing data will be imported until its exact source subset and permitted use are documented.
 
 ## Next integration steps
-- Import the pinned OpenFootball 2025/26 EPL file into a local historical store, then build a reproducible chronological backtest dataset.
+- Use the documented CLI to import the pinned OpenFootball 2025/26 EPL file into a local SQLite historical store, then build a reproducible chronological backtest dataset.
 - Add team-name alias mapping, season/competition partitions, chronological train/test splits, and leakage checks.
 - Identify a commercially usable horse-racing results source or obtain a direct licence.
 - Keep historical training data separate from live event feeds and record the dataset version used by each model run.
