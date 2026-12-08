@@ -23,7 +23,7 @@ def test_imports_openfootball_scores_and_skips_unplayed_fixtures():
         "name": "Premier League 2025/26",
         "matches": [
             {"round": "Matchday 1", "date": "2025-08-10", "team1": "Alpha", "team2": "Beta", "score": {"ft": [2, 1]}},
-            {"round": "Matchday 2", "date": "2025-08-17", "team1": "Gamma", "team2": "Delta"},
+            {"round": "Matchday 2", "date": "2025-08-17", "team1": "Gamma", "team2": "Delta"},\n            {"round": "Matchday 3", "date": "2025-08-24", "team1": "Epsilon", "team2": "Zeta", "score": [0, 0]},
         ],
     }
     result = import_openfootball_json(
@@ -33,7 +33,7 @@ def test_imports_openfootball_scores_and_skips_unplayed_fixtures():
     assert result.competition == "Premier League 2025/26"
     assert len(result.records) == 1
     assert result.records[0].payload["result"] == "H"
-    assert result.skipped_unplayed == 1
+    assert result.records[1].payload["result"] == "D"\n    assert result.skipped_unplayed == 1
     assert result.records[0].provenance.usage_scope == "commercial"
 
 
