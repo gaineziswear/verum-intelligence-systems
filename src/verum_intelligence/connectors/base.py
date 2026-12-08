@@ -1,5 +1,4 @@
 from __future__ import annotations
-
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -7,6 +6,7 @@ from typing import Any, Literal, Protocol
 from pydantic import BaseModel, Field, field_validator
 
 RightsBasis = Literal["public", "licensed", "consented"]
+UsageScope = Literal["private", "research_only", "commercial"]
 
 class DataProvenance(BaseModel):
     source_id: str = Field(min_length=1, max_length=160)
@@ -16,6 +16,10 @@ class DataProvenance(BaseModel):
     rights_basis: RightsBasis
     retrieved_at: datetime
     published_at: datetime | None = None
+    terms_url: str | None = Field(default=None, max_length=2048)
+    usage_scope: UsageScope | None = None
+    rights_reviewed: bool = False
+    attribution: str | None = Field(default=None, max_length=500)
     checksum_sha256: str | None = None
 
     @field_validator("retrieved_at", "published_at")
