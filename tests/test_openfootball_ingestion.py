@@ -10,7 +10,7 @@ def declaration():
         source_id="openfootball-football-json",
         dataset="2025-26/en.1.json@e0819dc1af0f2e38c95e7c402529725d16316b71",
         source_url="https://raw.githubusercontent.com/openfootball/football.json/e0819dc1af0f2e38c95e7c402529725d16316b71/2025-26/en.1.json",
-        terms_url="https://github.com/openfootball/football.json/blob/master/LICENSE.md",
+        terms_url="https://github.com/openfootball/football.json/blob/e0819dc1af0f2e38c95e7c402529725d16316b71/LICENSE.md",
         rights_basis="public",
         usage_scope="commercial",
         rights_reviewed=True,
