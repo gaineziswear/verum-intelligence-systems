@@ -95,7 +95,7 @@ def import_openfootball_json(
                 retrieved_at=retrieved,
                 published_at=datetime.combine(match_date, datetime.min.time(), tzinfo=timezone.utc),
             )
-            records.append(DataEnvelope(provenance=provenance, payload=payload))
+            envelope = DataEnvelope(provenance=provenance, payload=payload)\n            records.append(envelope.model_copy(update={"provenance": envelope.verified_provenance()}))
         except (ValueError, TypeError, AttributeError) as exc:
             rejected.append({"match_index": index, "reason": str(exc)})
 
