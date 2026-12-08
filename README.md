@@ -18,7 +18,7 @@ uvicorn verum_intelligence.main:app --reload
 
 Open `http://127.0.0.1:8000/docs`. See `docs/` for architecture, governance, roadmap, and Grok Bot setup.
 
-## v0.1 capabilities
+## Historical data ingestion (v0.2 foundation)\n\n- Rights-aware football results CSV importer for manually obtained datasets.\n- Source terms URL, intended usage scope, rights-review status, attribution, retrieval time, and payload checksum are retained with each imported record.\n- Invalid rows and score/result conflicts are reported; duplicate fixtures are counted.\n- No automated scraping or external dataset download is enabled. See docs/DATA_POLICY.md before using any source.\n\n## v0.1 capabilities
 
 - Football 1X2 forecasts using an independent Poisson-goals baseline.
 - Horse-racing win probabilities from supplied participant ratings.
