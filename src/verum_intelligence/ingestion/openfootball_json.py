@@ -66,7 +66,7 @@ def import_openfootball_json(
                 raise ValueError("goal counts cannot be negative")
             result = "H" if home_goals > away_goals else "A" if away_goals > home_goals else "D"
             identity = "|".join((match_date.isoformat(), home.casefold(), away.casefold()))
-            record_id = sha256(f"{declaration.source_id}|{identity}".encode()).hexdigest()
+            record_id = sha256(f"{declaration.source_id}|{declaration.dataset}|{identity}".encode()).hexdigest()
             if record_id in seen:
                 duplicates += 1
                 continue
