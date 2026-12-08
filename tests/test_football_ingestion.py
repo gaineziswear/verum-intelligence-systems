@@ -17,7 +17,7 @@ def test_import_normalizes_results_and_provenance():
     assert len(result.records) == 2
     assert result.records[0].payload["result"] == "H"
     assert result.records[1].payload["result"] == "D"
-    assert result.records[0].content_checksum()
+    assert result.records[0].provenance.checksum_sha256 == result.records[0].content_checksum()
 
 def test_import_rejects_conflicting_score_result_and_bad_rows():
     csv_text = "Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR\n2025-08-10,Alpha,Beta,2,1,A\nnot-a-date,Gamma,Delta,0,0,D\n2025-08-12,Epsilon,Zeta,-1,0,A\n"
