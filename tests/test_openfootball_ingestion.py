@@ -34,7 +34,7 @@ def test_imports_openfootball_scores_and_skips_unplayed_fixtures():
     assert len(result.records) == 2
     assert result.records[0].payload["result"] == "H"
     assert result.records[1].payload["result"] == "D"\n    assert result.skipped_unplayed == 1
-    assert result.records[0].provenance.usage_scope == "commercial"
+    assert result.records[0].provenance.usage_scope == "commercial"\n    assert result.records[0].provenance.checksum_sha256 == result.records[0].content_checksum()
 
 
 def test_duplicate_openfootball_matches_are_counted():
