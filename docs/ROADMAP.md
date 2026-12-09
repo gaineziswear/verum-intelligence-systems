@@ -8,10 +8,13 @@ Football Poisson baseline; horse-racing rating baseline; SQLite forecast/outcome
 - Licensed racing card, result, going, draw and scratching feeds.
 - Source provenance, freshness, rights metadata, adapter health checks and data-quality alerts.
 
-## v0.3 — Statistical validation
-- Chronological train/validation/test splits and walk-forward backtesting.
-- Brier score, log loss, calibration curves and reliability diagrams.
-- Timestamped market benchmark where licensed; model registry and promotion gates.
+## v0.3 — Statistical validation (evaluation utilities implemented; full backtesting pipeline pending)
+- [x] Timezone-aware expanding chronological splits with strict train/test boundaries.
+- [x] Multiclass Brier score, log loss, and top-label calibration-bin summaries.
+- [x] Validation tests and methodology documentation.
+- [ ] Connect immutable forecast ledger records to reproducible walk-forward runs.
+- [ ] Add confidence intervals, baseline comparisons, and model promotion gates.
+- [ ] Add timestamped market benchmark only where licensed.
 
 ## v0.4 — Agent council
 Source verification, domain specialists, quantitative reviewer, red team, disagreement metrics, cost budgets and human publication approval.
