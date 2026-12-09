@@ -1,0 +1,97 @@
+name: Telegram connectivity test
+
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: Destination to test
+        required: true
+        type: choice
+        options:
+          - all
+          - signals
+          - community
+          - operations
+      confirm:
+        description: Type SEND_TESTS to authorize test messages
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  telegram-test:
+    if: ${{ inputs.confirm == 'SEND_TESTS' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify bot and send connectivity test
+        env:
+          BOT_TOKEN: ${{ secrets.VERUM_TELEGRAM_BOT_TOKEN }}
+          SIGNALS_CHAT_ID: ${{ secrets.VERUM_TELEGRAM_SIGNALS_CHAT_ID || vars.VERUM_TELEGRAM_SIGNALS_CHAT_ID }}
+          COMMUNITY_CHAT_ID: ${{ secrets.VERUM_TELEGRAM_COMMUNITY_CHAT_ID || vars.VERUM_TELEGRAM_COMMUNITY_CHAT_ID }}
+          OPERATIONS_CHAT_ID: ${{ secrets.VERUM_TELEGRAM_OPERATIONS_CHAT_ID || vars.VERUM_TELEGRAM_OPERATIONS_CHAT_ID }}
+          DESTINATION: ${{ inputs.destination }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get("BOT_TOKEN", "")
+          if not token:
+              print("Missing GitHub Actions secret: VERUM_TELEGRAM_BOT_TOKEN")
+              sys.exit(1)
+
+          def telegram(method, payload=None):
+              url = f"https://api.telegram.org/bot{token}/{method}"
+              data = json.dumps(payload or {}).encode() if payload is not None else None
+              request = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      result = json.loads(response.read())
+              except Exception:
+                  print(f"Telegram API request failed for method {method}; response details suppressed to protect credentials.")
+                  sys.exit(1)
+              if not result.get("ok"):
+                  print(f"Telegram API rejected method {method}; response details suppressed.")
+                  sys.exit(1)
+              return result["result"]
+
+          bot = telegram("getMe")
+          print(f"Authenticated Telegram bot: @{bot.get('username', 'unknown')}")
+
+          ids = {
+              "signals": os.environ.get("SIGNALS_CHAT_ID", ""),
+              "community": os.environ.get("COMMUNITY_CHAT_ID", ""),
+              "operations": os.environ.get("OPERATIONS_CHAT_ID", ""),
+          }
+          selected = list(ids) if os.environ["DESTINATION"] == "all" else [os.environ["DESTINATION"]]
+          message = (
+              "VERUM Intelligence Systems — Telegram connectivity test. "
+              "Official publisher: @VERUM_AXSbot. No forecast or betting recommendation."
+          )
+          failed = False
+          for name in selected:
+              chat_id = ids[name]
+              if not chat_id:
+                  print(f"{name}: NOT CONFIGURED (set the matching repository secret or variable)")
+                  failed = True
+                  continue
+              try:
+                  sent = telegram("sendMessage", {
+                      "chat_id": chat_id,
+                      "text": message,
+                      "disable_web_page_preview": True,
+                  })
+                  print(f"{name}: SENT (message ID {sent.get('message_id')})")
+              except SystemExit:
+                  failed = True
+                  continue
+          if failed:
+              sys.exit(1)
+          print("Telegram connectivity test completed.")
+          PY
